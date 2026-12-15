@@ -1,0 +1,9 @@
+---
+interface Props {
+  n: string;
+  label: string;
+}
+const { n, label } = Astro.props;
+---
+
+<p class="m-0 font-mono text-[13px] text-subtle md:text-sm">{n} — {label}</p>

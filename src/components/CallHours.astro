@@ -1,0 +1,45 @@
+---
+import { callHours } from "../data/site";
+---
+
+<div class="flex flex-col gap-1.5 border-t border-night-line pt-5 font-mono text-[13px] md:text-sm">
+  <p class="m-0 text-night-muted">// call hours, meetings only (not working hours)</p>
+  {
+    callHours.map((slot) => (
+      <p class="m-0">
+        <span class="inline-block w-24">{slot.days}</span>
+        <span class="text-neon">{slot.label}</span>
+      </p>
+    ))
+  }
+  <p class="m-0 hidden text-night-muted" data-local-hours>
+    your time (<span data-tz></span>): <span data-slots></span>
+  </p>
+</div>
+
+<script>
+  import { callHours } from "../data/site";
+
+  const day = (d: Date) => d.toLocaleDateString(undefined, { weekday: "short" });
+  const time = (d: Date) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+
+  document.querySelectorAll<HTMLElement>("[data-local-hours]").forEach((el) => {
+    let tz = "";
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {}
+    if (!tz || tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return;
+
+    const slots = callHours.map((slot) => {
+      const start = new Date(slot.start);
+      const end = new Date(slot.end);
+      const last = new Date(slot.lastDayStart);
+      const days = day(start) === day(last) ? day(start) : `${day(start)}–${day(last)}`;
+      return `${days} ${time(start)} – ${time(end)}`;
+    });
+
+    el.querySelector("[data-tz]")!.textContent = tz;
+    el.querySelector("[data-slots]")!.textContent = slots.join(" · ");
+    el.classList.remove("hidden");
+  });
+</script>
