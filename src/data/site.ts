@@ -1,5 +1,7 @@
 // All page copy lives here so it can be edited without touching markup.
-// Values in [BRACKETS] are placeholders to fill in before going live.
+// Values in [BRACKETS] are placeholders. Anything still holding one is hidden on the page.
+
+export const isPlaceholder = (value: string) => /\[[^\]]*\]/.test(value);
 
 export const site = {
   name: "Vinay Rawat",

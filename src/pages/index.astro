@@ -2,7 +2,10 @@
 import Base from "../layouts/Base.astro";
 import SectionLabel from "../components/SectionLabel.astro";
 import CallHours from "../components/CallHours.astro";
-import { site, services, paths, comparison, projects, experience, posts } from "../data/site";
+import { site, services, paths, comparison, projects, experience, posts, isPlaceholder } from "../data/site";
+
+const compareRows = comparison.filter((row) => !isPlaceholder(row.agency) && !isPlaceholder(row.me));
+const priceNote = isPlaceholder(site.startingPrice) ? "" : `Projects from ${site.startingPrice} · `;
 
 const nav = [
   { href: "#services", label: "/services" },
@@ -155,7 +158,7 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
         </thead>
         <tbody>
           {
-            comparison.map((row) => (
+            compareRows.map((row) => (
               <tr class="border-b border-line last:border-b-0">
                 <th class="py-4 pr-5 font-mono text-sm font-normal text-subtle">{row.label.toLowerCase()}</th>
                 <td class="py-4 pr-5 text-muted">{row.agency}</td>
@@ -167,7 +170,7 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
       </table>
       <div class="flex flex-col gap-3 md:hidden">
         {
-          comparison.map((row) => (
+          compareRows.map((row) => (
             <div class="flex flex-col gap-1.5 rounded-[10px] border border-line bg-card px-4 py-3.5">
               <span class="font-mono text-[12.5px] text-subtle">{row.label.toLowerCase()}</span>
               <span class="text-sm text-subtle line-through">{row.agency}</span>
@@ -247,7 +250,7 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
       <h2 class="m-0 font-serif text-[34px] leading-[1.08] font-normal md:text-[60px] md:leading-[1.05]">
         Have a workflow that should <em>run itself?</em>
       </h2>
-      <p class="m-0 text-[15px] text-night-muted md:text-base">Projects from {site.startingPrice} · reply within a day</p>
+      <p class="m-0 text-[15px] text-night-muted md:text-base">{priceNote}Reply within a day</p>
       <div class="flex flex-col gap-2.5 sm:flex-row sm:gap-3.5">
         <a
           href={`mailto:${site.email}`}
