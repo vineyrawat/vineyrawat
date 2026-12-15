@@ -1,226 +1,283 @@
 ---
-import "../global.css";
-import { MapPin, Globe, Github, Linkedin, Mail } from "@lucide/astro";
+import Base from "../layouts/Base.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import CallHours from "../components/CallHours.astro";
+import { site, services, paths, comparison, projects, experience, posts, isPlaceholder } from "../data/site";
 
-const trackingid = "G-51HSCQVPZT";
+const compareRows = comparison.filter((row) => !isPlaceholder(row.agency) && !isPlaceholder(row.me));
+const priceNote = isPlaceholder(site.startingPrice) ? "" : `Projects from ${site.startingPrice} · `;
 
-const links = [
-  { label: "vinay-rawat.dev", href: "https://vinay-rawat.dev", icon: Globe },
-  { label: "GitHub", href: "https://github.com/vineyrawat", icon: Github },
-  { label: "LinkedIn", href: "https://linkedin.com/in/vineyrawat", icon: Linkedin },
-  { label: "Email", href: "mailto:vinay@vinay-rawat.dev", icon: Mail },
+const nav = [
+  { href: "#services", label: "/services" },
+  { href: "#approach", label: "/how-it-works" },
+  { href: "#work", label: "/work" },
+  ...(posts.length ? [{ href: "#writing", label: "/writing" }] : []),
 ];
 
-const experience = [
-  {
-    company: "EntriesOne",
-    location: "Bengaluru, India · On-site",
-    roles: [
-      { title: "Principal Engineer", type: "Full-time", period: "Feb 2026 – Present" },
-    ],
-  },
-  {
-    company: "Entries.AI",
-    location: "Bengaluru, India · On-site",
-    roles: [
-      {
-        title: "Principal Engineer",
-        type: "Full-time",
-        period: "Jun 2024 – Present",
-        summary:
-          "Building AI-powered automation to streamline workflows. Backend integration, API development, and system performance with React, Frappe, and TailwindCSS.",
-      },
-    ],
-  },
-  {
-    company: "Extension Technologies",
-    location: "Faridabad, India · On-site",
-    roles: [
-      { title: "Senior Software Engineer", type: "Full-time", period: "Sep 2023 – Jun 2024" },
-      { title: "Full Stack Developer", type: "Full-time", period: "Sep 2021 – Dec 2023" },
-    ],
-  },
-  {
-    company: "Freelance",
-    location: "Faridabad, India",
-    roles: [
-      { title: "Web Developer", type: "Freelance", period: "Feb 2021 – Aug 2021" },
-    ],
-  },
-];
-
-const projects = [
-  {
-    name: "auto-commit",
-    lang: "TypeScript",
-    desc: "AI-driven CLI that generates conventional commits, supporting multiple LLM providers.",
-    href: "https://github.com/vineyrawat/auto-commit",
-  },
-  {
-    name: "convogen",
-    lang: "Dart",
-    desc: "AI chat assistant powered by Gemini APIs.",
-    href: "https://github.com/vineyrawat/convogen",
-  },
-  {
-    name: "saas_theme",
-    lang: "CSS",
-    desc: "Modern SaaS UI for Frappe v16 — dual sidebar and enhanced forms.",
-    href: "https://github.com/vineyrawat/saas_theme",
-  },
-  {
-    name: "Tekton-Theme",
-    lang: "SCSS",
-    desc: "Custom theming app for the Frappe framework.",
-    href: "https://github.com/vineyrawat/Tekton-Theme",
-  },
-  {
-    name: "oc_blue_theme_frappe",
-    lang: "Python",
-    desc: "Clean, simple blue theme for the Frappe framework.",
-    href: "https://github.com/vineyrawat/oc_blue_theme_frappe",
-  },
-  {
-    name: "device-tracker-mobile",
-    lang: "Dart",
-    desc: "Mobile device tracking application.",
-    href: "https://github.com/vineyrawat/device-tracker-mobile",
-  },
-];
+const btnDark =
+  "inline-flex h-12 items-center justify-center rounded-md bg-ink px-6 font-medium text-paper no-underline hover:bg-muted";
+const btnLine =
+  "inline-flex h-12 items-center justify-center rounded-md border border-ink px-6 font-medium text-ink no-underline hover:bg-card";
+const section = "flex flex-col gap-6 border-t border-line py-9 md:gap-8 md:py-16";
+const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<meta
-			name="description"
-			content="Vinay Rawat — Senior Software Engineer building AI-powered automation and scalable web apps with Frappe, React, and TailwindCSS."
-		/>
-		<title>Vinay Rawat — Senior Software Engineer</title>
-		<script async src={`https://www.googletagmanager.com/gtag/js?id=${trackingid}`}></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-			gtag('config', trackingid);
-		</script>
-	</head>
-	<body>
-		<div class="min-h-screen bg-white text-black">
-			<div class="max-w-2xl mx-auto px-6 py-16">
+<Base
+  title="Vinay Rawat — AI-enabled engineer for automations & forecasts"
+  description="Don't pay agency prices. Vinay Rawat is a Principal Engineer who uses AI to automate your business and turn its data into forecasts for your niche."
+>
+  <div class="mx-auto max-w-[1080px] px-5 md:px-6">
+    <nav class="relative flex items-center justify-between gap-4 border-b border-line py-4 font-mono text-sm md:py-7">
+      <a href="#" class="font-medium text-ink no-underline">{site.domain}</a>
+      <div class="hidden items-center gap-6 md:flex">
+        {nav.map((item) => <a href={item.href} class="text-ink no-underline hover:text-muted">{item.label}</a>)}
+        <a href="#contact" class="rounded-md bg-ink px-4 py-2.5 text-paper no-underline hover:bg-muted">hire me →</a>
+      </div>
+      <div class="flex items-center gap-2 md:hidden">
+        <a href="#contact" class="inline-flex h-11 items-center rounded-md bg-ink px-3.5 text-paper no-underline">hire me</a>
+        <details>
+          <summary
+            class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-[#d5d1c6] bg-card [&::-webkit-details-marker]:hidden"
+            aria-label="Menu"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M3 6h14M3 10h14M3 14h14"></path>
+            </svg>
+          </summary>
+          <div class="absolute top-full right-0 left-0 z-10 flex flex-col border-b border-line bg-paper py-2">
+            {nav.map((item) => <a href={item.href} class="px-1 py-3 text-ink no-underline">{item.label}</a>)}
+          </div>
+        </details>
+      </div>
+    </nav>
 
-				{/* Header */}
-				<header class="mb-14">
-					<h1 class="text-3xl font-bold tracking-tight">Vinay Rawat</h1>
-					<p class="text-lg text-gray-700 mt-1">Senior Software Engineer</p>
-					<p class="text-sm text-gray-500 mt-1">Frappe · React · Node.js · AI Agent Development</p>
-					<div class="flex items-center text-gray-500 text-sm mt-3">
-						<MapPin class="w-4 h-4 mr-1.5" />
-						<span>Bengaluru, India</span>
-					</div>
+    <header class="flex flex-wrap items-center gap-8 py-10 md:gap-14 md:py-24">
+      <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-5 md:gap-7">
+        <p class="m-0 font-mono text-[13px] text-accent md:text-sm">● available for freelance</p>
+        <h1 class="m-0 font-serif text-[44px] leading-[1.04] font-normal md:text-[80px] md:leading-[1.02]">
+          Don't pay agency prices. Hire an <em class="whitespace-nowrap">AI-enabled</em> engineer.
+        </h1>
+        <p class="m-0 max-w-[560px] text-[17px] text-muted md:text-lg">
+          I'm Vinay, a Principal Engineer who uses AI to build agency-sized work on my own. I automate your business,
+          then turn its data into forecasts for your niche.
+        </p>
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:gap-3.5">
+          <a href="#contact" class={btnDark}>Start a project</a>
+          <a href="#approach" class={btnLine}>See how it works</a>
+        </div>
+      </div>
+      <div class="w-full flex-[1_1_340px] rounded-xl bg-night p-5 font-mono text-[12.5px] leading-[1.8] text-[#d6ddd8] md:p-6 md:text-sm">
+        <p class="m-0 mb-2 text-code-comment">~/vinay $ cat profile.json</p>
+        <p class="m-0">{"{"}</p>
+        <p class="m-0 pl-4">"role": <span class="text-code-string">"Principal Engineer"</span>,</p>
+        <p class="m-0 pl-4">"based": <span class="text-code-string">"Bengaluru"</span>,</p>
+        <p class="m-0 pl-4">"years": <span class="text-code-number">5</span>,</p>
+        <p class="m-0 pl-4">
+          "stack": [<span class="text-code-string">"frappe"</span>, <span class="text-code-string">"react"</span>, <span
+            class="text-code-string">"node"</span>, <span class="text-code-string">"llms"</span>],
+        </p>
+        <p class="m-0 pl-4">
+          "delivers": [<span class="text-code-string">"automations"</span>, <span class="text-code-string">"forecasts"</span>],
+        </p>
+        <p class="m-0 pl-4">"open_to_work": <span class="text-neon">true</span></p>
+        <p class="m-0">{"}"}</p>
+      </div>
+    </header>
 
-					{/* Links */}
-					<nav class="flex flex-wrap gap-x-5 gap-y-2 mt-5">
-						{links.map((link) => (
-							<a
-								href={link.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="inline-flex items-center text-sm text-gray-600 hover:text-black transition-colors"
-							>
-								<link.icon class="w-4 h-4 mr-1.5" />
-								{link.label}
-							</a>
-						))}
-					</nav>
-				</header>
+    <section id="services" class={section}>
+      <SectionLabel n="01" label="services" />
+      <div class="grid gap-6 md:grid-cols-3 md:gap-10">
+        {
+          services.map((s) => (
+            <div class="flex flex-col gap-2">
+              <h3 class="m-0 font-serif text-[26px] font-normal md:text-[30px]">{s.title}</h3>
+              <p class="m-0 text-muted">{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-				{/* About */}
-				<section class="mb-14">
-					<h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">About</h2>
-					<p class="text-gray-700 leading-relaxed">
-						Senior Software Engineer based in Bengaluru, building AI-powered automation and
-						scalable web applications with Frappe, React, and TailwindCSS. Linux and open-source
-						enthusiast who enjoys contributing to the developer community.
-					</p>
-				</section>
+    <section id="approach" class={section}>
+      <SectionLabel n="02" label="how it works" />
+      <div class="flex flex-col gap-3">
+        <h2 class={h2}>Three ways in. <em>One destination.</em></h2>
+        <p class="m-0 max-w-[640px] text-muted">
+          Wherever you start, you end up with automations and forecasts for your niche.
+        </p>
+      </div>
+      <div class="flex flex-col gap-7">
+        {
+          paths.map((path, i) => (
+            <div class="flex flex-col gap-3">
+              <span class="font-mono text-[13px] text-accent">
+                path_{i + 1} / {path.label.toLowerCase()}
+              </span>
+              <ol class="m-0 flex list-none flex-col items-stretch gap-2 p-0 md:flex-row md:gap-3">
+                {path.steps.map((step, j) => {
+                  const last = j === path.steps.length - 1;
+                  return (
+                    <>
+                      <li
+                        class:list={[
+                          "flex flex-1 flex-col gap-1 rounded-[10px] px-4 py-3.5 md:rounded-xl md:px-5 md:py-5",
+                          last ? "bg-night text-night-ink" : "border border-line bg-card",
+                        ]}
+                      >
+                        <strong class="font-serif text-[21px] leading-tight font-normal md:text-2xl">{step.title}</strong>
+                        <span class:list={["text-sm md:text-[15px]", last ? "text-night-muted" : "text-muted"]}>
+                          {step.body}
+                        </span>
+                      </li>
+                      {!last && (
+                        <li aria-hidden="true" class="self-center leading-none text-subtle md:text-2xl">
+                          <span class="md:hidden">↓</span>
+                          <span class="hidden md:inline">→</span>
+                        </li>
+                      )}
+                    </>
+                  );
+                })}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-				{/* Experience */}
-				<section class="mb-14">
-					<h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-6">Experience</h2>
-					<div class="space-y-8">
-						{experience.map((exp) => (
-							<div class="relative pl-6 border-l border-gray-200">
-								<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-black"></span>
-								<h3 class="font-medium text-gray-900">{exp.company}</h3>
-								<p class="text-xs text-gray-400 mb-3">{exp.location}</p>
-								<div class="space-y-3">
-									{exp.roles.map((role) => (
-										<div>
-											<p class="text-sm font-medium text-gray-800">{role.title}</p>
-											<p class="text-xs text-gray-500">{role.type} · {role.period}</p>
-											{role.summary && (
-												<p class="text-sm text-gray-600 leading-relaxed mt-1">{role.summary}</p>
-											)}
-										</div>
-									))}
-								</div>
-							</div>
-						))}
-					</div>
-				</section>
+    <section id="compare" class={section}>
+      <SectionLabel n="03" label="agency vs. me" />
+      <h2 class={h2}>With an agency you pay for its layers. With me you pay for the work.</h2>
+      <table class="hidden w-full border-collapse text-left md:table">
+        <thead>
+          <tr class="border-b border-ink font-mono text-[13px] text-subtle">
+            <th class="w-[170px] py-3 font-normal"><span class="sr-only">Aspect</span></th>
+            <th class="py-3 font-normal">typical_agency</th>
+            <th class="py-3 font-normal text-accent">vinay</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            compareRows.map((row) => (
+              <tr class="border-b border-line last:border-b-0">
+                <th class="py-4 pr-5 font-mono text-sm font-normal text-subtle">{row.label.toLowerCase()}</th>
+                <td class="py-4 pr-5 text-muted">{row.agency}</td>
+                <td class="py-4 font-semibold">{row.me}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <div class="flex flex-col gap-3 md:hidden">
+        {
+          compareRows.map((row) => (
+            <div class="flex flex-col gap-1.5 rounded-[10px] border border-line bg-card px-4 py-3.5">
+              <span class="font-mono text-[12.5px] text-subtle">{row.label.toLowerCase()}</span>
+              <span class="text-sm text-subtle line-through">{row.agency}</span>
+              <strong class="font-semibold">{row.me}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-				{/* Projects */}
-				<section class="mb-14">
-					<h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-6">Projects</h2>
-					<div class="space-y-5">
-						{projects.map((project) => (
-							<div>
-								<div class="flex items-baseline gap-2">
-									<a
-										href={project.href}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="font-medium text-gray-900 hover:underline"
-									>
-										{project.name}
-									</a>
-									<span class="text-xs text-gray-400">{project.lang}</span>
-								</div>
-								<p class="text-sm text-gray-600 leading-relaxed mt-0.5">{project.desc}</p>
-							</div>
-						))}
-					</div>
-				</section>
+    <section id="work" class={section}>
+      <SectionLabel n="04" label="selected work" />
+      <div class="grid gap-4 md:grid-cols-2 md:gap-6">
+        {
+          projects.map((p) => (
+            <a
+              href={p.href}
+              class="flex flex-col gap-2 rounded-xl border border-line bg-card p-5 text-ink no-underline transition-colors hover:border-ink md:p-6"
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="m-0 font-serif text-2xl font-normal md:text-[28px]">{p.name}</h3>
+                <span class="font-mono text-xs text-subtle md:text-[13px]">{p.tags}</span>
+              </div>
+              <p class="m-0 text-[15px] text-muted md:text-base">{p.body}</p>
+              <span class="mt-auto font-mono text-[13px] text-accent">view on github ↗</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
-				{/* Skills */}
-				<section class="mb-14">
-					<h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-4">Skills</h2>
-					<dl class="space-y-2 text-sm">
-						<div class="flex gap-3">
-							<dt class="w-24 shrink-0 text-gray-400">Languages</dt>
-							<dd class="text-gray-700">TypeScript, JavaScript, Python, Dart</dd>
-						</div>
-						<div class="flex gap-3">
-							<dt class="w-24 shrink-0 text-gray-400">Frameworks</dt>
-							<dd class="text-gray-700">React, Node.js, Frappe, TailwindCSS</dd>
-						</div>
-						<div class="flex gap-3">
-							<dt class="w-24 shrink-0 text-gray-400">Focus</dt>
-							<dd class="text-gray-700">AI agent development, automation, web apps, Linux</dd>
-						</div>
-					</dl>
-				</section>
+    <section id="about" class="flex flex-col gap-6 border-t border-line py-9 md:flex-row md:gap-12 md:py-16">
+      <div class="flex flex-1 flex-col gap-4">
+        <SectionLabel n="05" label="about" />
+        <p class="m-0 font-serif text-2xl leading-[1.3] md:text-[28px]">
+          Principal Engineer at EntriesOne and Entries.AI, building AI automation on Frappe and React.
+        </p>
+      </div>
+      <ol class="m-0 flex flex-[1.3] list-none flex-col p-0 font-mono text-[13px] md:text-sm">
+        {
+          experience.map((e) => (
+            <li class="flex gap-4 border-b border-line py-3 last:border-b-0 md:gap-5 md:py-3.5">
+              <span class="w-10 shrink-0 text-accent md:w-12">{e.year}</span>
+              <span>
+                {e.role} · {e.company}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
 
-				{/* Footer */}
-				<footer class="text-sm text-gray-400 border-t border-gray-100 pt-6">
-					<p>Frappe development · AI automation · Linux systems</p>
-				</footer>
+    {
+      posts.length > 0 && (
+        <section id="writing" class={section}>
+          <SectionLabel n="06" label="writing" />
+          <div class="flex flex-col">
+            {posts.map((post) => (
+              <a
+                href={post.href}
+                class="flex flex-col gap-0.5 border-b border-line py-3 text-ink no-underline last:border-b-0 md:flex-row md:items-baseline md:gap-6 md:py-4"
+              >
+                <span class="font-mono text-xs text-subtle md:text-[13px]">{post.date}</span>
+                <span class="font-serif text-[22px] leading-tight md:text-[26px]">{post.title}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
 
-			</div>
-		</div>
-	</body>
-</html>
+    <section
+      id="contact"
+      class="mt-4 mb-8 flex flex-col gap-4 rounded-[14px] bg-night px-5 py-7 text-night-ink md:mt-8 md:mb-16 md:gap-5 md:rounded-2xl md:p-16"
+    >
+      <p class="m-0 font-mono text-[12.5px] text-neon md:text-sm">$ ./hire --project "your idea"</p>
+      <h2 class="m-0 font-serif text-[34px] leading-[1.08] font-normal md:text-[60px] md:leading-[1.05]">
+        Have a workflow that should <em>run itself?</em>
+      </h2>
+      <p class="m-0 text-[15px] text-night-muted md:text-base">{priceNote}Reply within a day</p>
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:gap-3.5">
+        <a
+          href={`mailto:${site.email}`}
+          class="inline-flex h-12 items-center justify-center rounded-md bg-paper px-6 font-medium text-ink no-underline hover:bg-card"
+        >
+          {site.email}
+        </a>
+        {
+          site.bookingUrl && (
+            <a
+              href={site.bookingUrl}
+              class="inline-flex h-12 items-center justify-center rounded-md border border-[#5a615c] px-6 font-medium text-night-ink no-underline hover:border-night-ink"
+            >
+              Book a 20-min call
+            </a>
+          )
+        }
+      </div>
+      <CallHours />
+    </section>
+
+    <footer class="flex flex-wrap justify-between gap-4 pb-8 font-mono text-[12.5px] text-subtle md:pb-10 md:text-[13px]">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <div class="flex gap-6">
+        <a href={site.github} class="text-subtle hover:text-ink">github</a>
+        <a href={site.linkedin} class="text-subtle hover:text-ink">linkedin</a>
+      </div>
+    </footer>
+  </div>
+</Base>
