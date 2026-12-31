@@ -100,9 +100,6 @@ export const experience = [
   { year: "2021", role: "Web Developer", company: "Freelance" },
 ];
 
-// The Writing section is hidden until at least one post is listed.
-export const posts: { title: string; date: string; href: string }[] = [];
-
 // Meeting slots, in IST (UTC+05:30). Not working hours.
 // `start`/`end` are one example week's slot in UTC, used to show the visitor's local time;
 // `lastDayStart` is the start of the slot on the last day of the range.

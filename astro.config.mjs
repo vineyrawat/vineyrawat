@@ -10,4 +10,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: "https://vinay-rawat.dev",
+  markdown: {
+    shikiConfig: {
+      theme: "github-dark",
+    },
+  },
 });

@@ -2,17 +2,18 @@
 import Base from "../layouts/Base.astro";
 import SectionLabel from "../components/SectionLabel.astro";
 import CallHours from "../components/CallHours.astro";
-import { site, services, paths, comparison, projects, experience, posts, isPlaceholder } from "../data/site";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import PostList from "../components/PostList.astro";
+import { site, services, paths, comparison, projects, experience, isPlaceholder } from "../data/site";
+import { getPosts } from "../lib/writing";
+import { url } from "../lib/url";
 
 const compareRows = comparison.filter((row) => !isPlaceholder(row.agency) && !isPlaceholder(row.me));
 const priceNote = isPlaceholder(site.startingPrice) ? "" : `Projects from ${site.startingPrice} · `;
 
-const nav = [
-  { href: "#services", label: "/services" },
-  { href: "#approach", label: "/how-it-works" },
-  { href: "#work", label: "/work" },
-  ...(posts.length ? [{ href: "#writing", label: "/writing" }] : []),
-];
+const posts = await getPosts();
+const latestPosts = posts.slice(0, 3);
 
 const btnDark =
   "inline-flex h-12 items-center justify-center rounded-md bg-ink px-6 font-medium text-paper no-underline hover:bg-muted";
@@ -27,29 +28,7 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
   description="Don't pay agency prices. Vinay Rawat is a Principal Engineer who uses AI to automate your business and turn its data into forecasts for your niche."
 >
   <div class="mx-auto max-w-[1080px] px-5 md:px-6">
-    <nav class="relative flex items-center justify-between gap-4 border-b border-line py-4 font-mono text-sm md:py-7">
-      <a href="#" class="font-medium text-ink no-underline">{site.domain}</a>
-      <div class="hidden items-center gap-6 md:flex">
-        {nav.map((item) => <a href={item.href} class="text-ink no-underline hover:text-muted">{item.label}</a>)}
-        <a href="#contact" class="rounded-md bg-ink px-4 py-2.5 text-paper no-underline hover:bg-muted">hire me →</a>
-      </div>
-      <div class="flex items-center gap-2 md:hidden">
-        <a href="#contact" class="inline-flex h-11 items-center rounded-md bg-ink px-3.5 text-paper no-underline">hire me</a>
-        <details>
-          <summary
-            class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-[#d5d1c6] bg-card [&::-webkit-details-marker]:hidden"
-            aria-label="Menu"
-          >
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <path d="M3 6h14M3 10h14M3 14h14"></path>
-            </svg>
-          </summary>
-          <div class="absolute top-full right-0 left-0 z-10 flex flex-col border-b border-line bg-paper py-2">
-            {nav.map((item) => <a href={item.href} class="px-1 py-3 text-ink no-underline">{item.label}</a>)}
-          </div>
-        </details>
-      </div>
-    </nav>
+    <SiteNav />
 
     <header class="flex flex-wrap items-center gap-8 py-10 md:gap-14 md:py-24">
       <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-5 md:gap-7">
@@ -202,9 +181,21 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
       </div>
     </section>
 
+    {
+      posts.length > 0 && (
+        <section id="writing" class={section}>
+          <SectionLabel n="05" label="writing" />
+          <PostList posts={latestPosts} />
+          <a href={url("/writing/")} class="self-start font-mono text-[13px] text-accent no-underline hover:text-ink">
+            all writing →
+          </a>
+        </section>
+      )
+    }
+
     <section id="about" class="flex flex-col gap-6 border-t border-line py-9 md:flex-row md:gap-12 md:py-16">
       <div class="flex flex-1 flex-col gap-4">
-        <SectionLabel n="05" label="about" />
+        <SectionLabel n={posts.length ? "06" : "05"} label="about" />
         <p class="m-0 font-serif text-2xl leading-[1.3] md:text-[28px]">
           Principal Engineer at EntriesOne and Entries.AI, building AI automation on Frappe and React.
         </p>
@@ -222,25 +213,6 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
         }
       </ol>
     </section>
-
-    {
-      posts.length > 0 && (
-        <section id="writing" class={section}>
-          <SectionLabel n="06" label="writing" />
-          <div class="flex flex-col">
-            {posts.map((post) => (
-              <a
-                href={post.href}
-                class="flex flex-col gap-0.5 border-b border-line py-3 text-ink no-underline last:border-b-0 md:flex-row md:items-baseline md:gap-6 md:py-4"
-              >
-                <span class="font-mono text-xs text-subtle md:text-[13px]">{post.date}</span>
-                <span class="font-serif text-[22px] leading-tight md:text-[26px]">{post.title}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
 
     <section
       id="contact"
@@ -272,12 +244,6 @@ const h2 = "m-0 font-serif text-[34px] leading-[1.1] font-normal md:text-[44px]"
       <CallHours />
     </section>
 
-    <footer class="flex flex-wrap justify-between gap-4 pb-8 font-mono text-[12.5px] text-subtle md:pb-10 md:text-[13px]">
-      <span>© {new Date().getFullYear()} {site.name}</span>
-      <div class="flex gap-6">
-        <a href={site.github} class="text-subtle hover:text-ink">github</a>
-        <a href={site.linkedin} class="text-subtle hover:text-ink">linkedin</a>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 </Base>

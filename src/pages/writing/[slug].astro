@@ -1,0 +1,46 @@
+---
+import { existsSync } from "node:fs";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { url } from "../../lib/url";
+import { formatDate, getPosts, type Post } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const { title, description, pubDate, tags, draft } = post.data;
+
+// A post's social preview lives at public/writing/og/<slug>.png when there is one.
+const coverPath = `/writing/og/${post.id}.png`;
+const image = existsSync(`public${coverPath}`) ? { path: coverPath, alt: title } : undefined;
+---
+
+<Base title={`${title} — Vinay Rawat`} description={description} article={{ publishedTime: pubDate, tags }} image={image}>
+  <div class="mx-auto max-w-[1080px] px-5 md:px-6">
+    <SiteNav />
+    <article class="mx-auto flex max-w-[720px] flex-col gap-6 py-10 md:gap-8 md:py-16">
+      <header class="flex flex-col gap-4 border-b border-line pb-6 md:pb-8">
+        <a href={url("/writing/")} class="self-start font-mono text-[13px] text-subtle no-underline hover:text-ink">
+          ← /writing
+        </a>
+        <p class="m-0 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[13px] text-subtle">
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {tags.map((tag) => <span class="text-accent">#{tag}</span>)}
+          {draft && <span class="rounded bg-night px-1.5 text-neon">draft</span>}
+        </p>
+        <h1 class="m-0 font-serif text-[38px] leading-[1.06] font-normal md:text-[56px] md:leading-[1.04]">{title}</h1>
+        <p class="m-0 text-[17px] text-muted md:text-lg">{description}</p>
+      </header>
+      <div class="prose-notebook">
+        <Content />
+      </div>
+    </article>
+    <SiteFooter />
+  </div>
+</Base>
