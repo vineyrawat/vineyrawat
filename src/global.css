@@ -33,3 +33,122 @@ body {
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-accent;
 }
+
+/* Blog post body. Mirrors the homepage: serif headings, Inter body, mono details. */
+.prose-notebook {
+  @apply text-[17px] leading-[1.7] text-ink md:text-lg;
+
+  & > * + * {
+    @apply mt-5;
+  }
+
+  & h2 {
+    @apply mt-12 mb-0 font-serif text-[30px] leading-[1.15] font-normal md:text-[36px];
+  }
+
+  & h3 {
+    @apply mt-9 mb-0 font-serif text-[24px] leading-[1.2] font-normal md:text-[28px];
+  }
+
+  & h4 {
+    @apply mt-8 mb-0 font-mono text-sm font-medium text-subtle;
+  }
+
+  & ul,
+  & ol {
+    @apply mb-0 pl-6;
+  }
+
+  & ul {
+    @apply list-disc;
+  }
+
+  & ol {
+    @apply list-decimal;
+  }
+
+  & li + li {
+    @apply mt-2;
+  }
+
+  & li::marker {
+    @apply text-subtle;
+  }
+
+  & a {
+    @apply text-accent underline decoration-1 underline-offset-[3px] hover:text-ink;
+  }
+
+  & strong {
+    @apply font-semibold;
+  }
+
+  & blockquote {
+    @apply mx-0 border-l-2 border-accent pl-5 text-muted;
+  }
+
+  & hr {
+    @apply my-10 border-0 border-t border-line;
+  }
+
+  & img {
+    @apply h-auto max-w-full rounded-lg;
+  }
+
+  /* Inline code */
+  & :not(pre) > code {
+    @apply rounded bg-card px-1.5 py-0.5 font-mono text-[0.85em] break-words ring-1 ring-line;
+  }
+
+  /* Code blocks: scroll sideways on small screens rather than wrap. */
+  & pre {
+    @apply -mx-5 overflow-x-auto rounded-none px-5 py-4 font-mono text-[13px] leading-[1.65] md:mx-0 md:rounded-xl md:p-5 md:text-sm;
+    background-color: var(--color-night) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  & pre code {
+    @apply bg-transparent p-0;
+  }
+
+  /* Show operators like != as typed, not as ligatures. */
+  & code {
+    font-variant-ligatures: none;
+  }
+
+  /* Tables: scroll inside their own box on small screens. */
+  & table {
+    @apply block w-full max-w-full overflow-x-auto border-collapse text-left text-[15px] md:text-base;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  & thead tr {
+    @apply border-b border-ink;
+  }
+
+  & th {
+    @apply py-2.5 pr-5 font-mono text-[13px] font-normal whitespace-nowrap text-subtle;
+  }
+
+  & td {
+    @apply border-b border-line py-3 pr-5 align-top;
+  }
+
+  /* Figure columns get room for values like "0.061 s"; on wider screens they stay on one line. */
+  & td:not(:first-child) {
+    @apply min-w-22 md:whitespace-nowrap;
+  }
+
+  & td:first-child {
+    @apply min-w-32 md:min-w-48;
+  }
+
+  & tr:last-child td {
+    @apply border-b-0;
+  }
+
+  & td code,
+  & th code {
+    @apply whitespace-nowrap;
+  }
+}

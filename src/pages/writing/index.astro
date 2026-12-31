@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import PostList from "../../components/PostList.astro";
+import { getPosts } from "../../lib/writing";
+
+const posts = await getPosts();
+---
+
+<Base
+  title="Writing — Vinay Rawat"
+  description="Notes from production work on Frappe, automation pipelines and forecasting, by Vinay Rawat."
+>
+  <div class="mx-auto max-w-[1080px] px-5 md:px-6">
+    <SiteNav />
+    <section class="flex flex-col gap-6 py-10 md:gap-8 md:py-16">
+      <p class="m-0 font-mono text-[13px] text-subtle md:text-sm">~/vinay $ ls ./writing</p>
+      <h1 class="m-0 font-serif text-[44px] leading-[1.04] font-normal md:text-[64px]">Writing</h1>
+      {posts.length > 0 ? <PostList posts={posts} /> : <p class="m-0 text-muted">No posts yet.</p>}
+    </section>
+    <SiteFooter />
+  </div>
+</Base>

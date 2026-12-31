@@ -1,0 +1,38 @@
+---
+import { site } from "../data/site";
+import { url } from "../lib/url";
+import { getPosts } from "../lib/writing";
+
+const hasPosts = (await getPosts()).length > 0;
+
+const nav = [
+  { href: url("/#services"), label: "/services" },
+  { href: url("/#approach"), label: "/how-it-works" },
+  { href: url("/#work"), label: "/work" },
+  ...(hasPosts ? [{ href: url("/writing/"), label: "/writing" }] : []),
+];
+---
+
+<nav class="relative flex items-center justify-between gap-4 border-b border-line py-4 font-mono text-sm md:py-7">
+  <a href={url("/")} class="font-medium text-ink no-underline">{site.domain}</a>
+  <div class="hidden items-center gap-6 md:flex">
+    {nav.map((item) => <a href={item.href} class="text-ink no-underline hover:text-muted">{item.label}</a>)}
+    <a href={url("/#contact")} class="rounded-md bg-ink px-4 py-2.5 text-paper no-underline hover:bg-muted">hire me →</a>
+  </div>
+  <div class="flex items-center gap-2 md:hidden">
+    <a href={url("/#contact")} class="inline-flex h-11 items-center rounded-md bg-ink px-3.5 text-paper no-underline">hire me</a>
+    <details>
+      <summary
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-[#d5d1c6] bg-card [&::-webkit-details-marker]:hidden"
+        aria-label="Menu"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M3 6h14M3 10h14M3 14h14"></path>
+        </svg>
+      </summary>
+      <div class="absolute top-full right-0 left-0 z-10 flex flex-col border-b border-line bg-paper py-2">
+        {nav.map((item) => <a href={item.href} class="px-1 py-3 text-ink no-underline">{item.label}</a>)}
+      </div>
+    </details>
+  </div>
+</nav>
