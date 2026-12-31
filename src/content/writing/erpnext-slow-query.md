@@ -3,7 +3,7 @@ title: "The index worked. The query was still slow."
 description: "How I took an ERPNext count query from 134+ seconds to 61 ms, and why the index alone wasn't enough."
 pubDate: 2026-12-31
 tags: ["erpnext", "frappe", "mariadb", "performance"]
-draft: true
+draft: false
 ---
 
 Three or four people were testing an ERPNext setup with a React frontend. API calls got slower, then everything froze.
